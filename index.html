@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Komando - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Mini Kiri (List Catatan & Tombol Tambah) -->
+    <aside class="sidebar-left">
+        <button class="menu-btn">☰</button>
+        <div class="note-list">
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+        <button class="add-btn">+</button>
+    </aside>
+
+    <!-- Area Utama Dashboard -->
+    <div class="main-wrapper">
+        <!-- Toolbar Formatting (H1, Bold, Italic, Table, dll) -->
+        <header class="toolbar">
+            <select><option>H1</option></select>
+            
+            <button><b>B</b></button>
+            <button><i>I</i></button>
+            <button><u>U</u></button>
+            <button><s>S</s></button>
+            <select><option>▦</option></select>
+        </header>
+
+        <!-- Tempat Editor Catatan -->
+        <main class="editor-area" contenteditable="true">
+            <!-- Isi catatan bakal ada di sini -->
+        </main>
+    </div>
+
+    <!-- Navigasi Utama (Kuas, Link, Home, Timer, Widget) -->
+    <!-- Di HP posisi di bawah, di Laptop bakal pindah ke kanan via CSS -->
+    <nav class="main-nav">
+        <button title="Tema">🖌️</button>
+        <button title="Embed Link">🔗</button>
+        <button title="Home">🏠</button>
+        <button title="Timer">⏳</button>
+        <button title="Widget">🪟</button>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</body>
+</html>

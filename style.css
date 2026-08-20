@@ -1,0 +1,104 @@
+/* --- RESET DASAR --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    height: 100vh;
+    display: flex;
+    background-color: #f4f4f4;
+}
+
+/* Sidebar Kiri (List Catatan) */
+.sidebar-left {
+    width: 60px;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 0;
+    gap: 15px;
+}
+
+/* Area Wrapper Tengah (Toolbar + Editor) */
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.toolbar {
+    height: 50px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 15px;
+}
+
+.editor-area {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    outline: none;
+    overflow-y: auto;
+}
+
+
+/* ==========================================
+   1. TAMPILAN HP (MOBILE PORTRAIT)
+   ================================---------- */
+@media screen and (max-width: 768px) {
+    body {
+        flex-direction: row; /* Sidebar kiri tetap di tempat */
+    }
+
+    /* Navigasi Utama dipaksa turun ke bawah jadi Bottom Bar */
+    .main-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background: #fff;
+        border-top: 1px solid #ddd;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 100;
+    }
+
+    /* Kasih jarak bawah di editor biar teks gak tertutup nav bar */
+    .main-wrapper {
+        padding-bottom: 60px; 
+    }
+}
+
+
+/* ==========================================
+   2. TAMPILAN LAPTOP / DESKTOP
+   ================================---------- */
+@media screen and (min-width: 769px) {
+    body {
+        flex-direction: row;
+    }
+
+    /* Navigasi Utama dipindah ke Sisi Kanan (Sesuai Figma Laptop lu) */
+    .main-nav {
+        width: 70px;
+        background: #fff;
+        border-left: 1px solid #ddd;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        order: 3; /* Posisikan paling kanan */
+    }
+}
