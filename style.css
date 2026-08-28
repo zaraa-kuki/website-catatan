@@ -15,8 +15,9 @@ body {
 /* Sidebar Kiri (List Catatan) */
 .sidebar-left {
     width: 60px;
+    min-width: 60px; /* <--- KUNCI UTAMA: Biar gak bisa gepeng/menciut */
     background: #fff;
-    border-right: 1px solid #ddd;
+    border-right: 1px solid #1d1d1d;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -35,11 +36,11 @@ body {
 .toolbar {
     height: 50px;
     background: #fff;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #1d1d1d;
     display: flex;
     align-items: center;
     padding: 0 15px;
-    gap: 15px;
+    gap: 50px;
 }
 
 .editor-area {
@@ -48,6 +49,89 @@ body {
     padding: 20px;
     outline: none;
     overflow-y: auto;
+}
+
+/* Pembungkus relatif buat patokan posisi kotak */
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* Style Kotak Dropdown */
+.dropdown-box {
+    position: absolute;
+    top: 100%; /* Posisi pas di bawah tombol */
+    background: #e0e0e0; /* Warna abu-abu ala desain Figma lu */
+    border: 1px solid #1d1d1d;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    width: 130px;
+    z-index: 99;
+    padding: 5px 0;
+}
+
+/* 1. KELAS KHUSUS RATA KIRI (Buat dropdown biasa/di tengah-kiri) */
+.dropdown-container.dropdown-left .dropdown-box {
+    left: 0;
+    right: auto;
+}
+
+/* 2. KELAS KHUSUS RATA KANAN (Buat dropdown di pojok kanan kayak Tabel) */
+.dropdown-container.dropdown-right .dropdown-box {
+    left: auto;
+    right: 0;
+}
+
+/* Posisi khusus biar kotaknya muncul ke ATAS */
+.dropdown-container.dropdown-top .dropdown-box {
+    top: auto;      /* Matikan patokan ke bawah */
+    bottom: 100%;   /* Kunci bagian bawah kotak tepat di atas tombol */
+    margin-bottom: 5px; /* Jarak dikit biar gak terlalu nempel */
+}
+
+.dropdown-box ul {
+    list-style: none;
+}
+
+.dropdown-box ul li {
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.dropdown-box ul li:hover {
+    background: #d0d0d0; /* Efek nyala pas kursor diarahkan */
+}
+
+/* Style khusus buat dropdown menu aplikasi berbentuk grid */
+.dropdown-box.app-grid {
+    width: 160px; /* Lebar kotaknya bisa disesuaikan */
+    padding: 10px;
+}
+
+.dropdown-box.app-grid ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Bikin 3 kolom ke samping */
+    gap: 8px; /* Jarak antar logo aplikasi */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dropdown-box.app-grid ul li {
+    padding: 10px 0;
+    text-align: center;
+    font-size: 18px; /* Ukuran ikonnya */
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dropdown-box.app-grid ul li:hover {
+    background: #d0d0d0;
+}
+
+/* Kelas saklar buat nyembunyiin kotak */
+.hidden {
+    display: none;
 }
 
 
@@ -66,8 +150,8 @@ body {
         left: 0;
         width: 100%;
         height: 60px;
-        background: #fff;
-        border-top: 1px solid #ddd;
+        background: #ffffff;
+        border-top: 1px solid #1d1d1d;
         display: flex;
         justify-content: space-around;
         align-items: center;
@@ -93,12 +177,68 @@ body {
     .main-nav {
         width: 70px;
         background: #fff;
-        border-left: 1px solid #ddd;
+        border-left: 1px solid #1d1d1d;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 25px;
+        gap: 100px;
         order: 3; /* Posisikan paling kanan */
     }
+}
+
+/* ==========================================
+   TAMPILAN MINI APP / IFRAME DI DALAM CATATAN
+   ================================---------- */
+/* Style Panel Mini App / Iframe di Dalam Catatan */
+.mini-app-box {
+    position: absolute;
+    bottom: 60px;
+    right: 20px;
+    width: 350px;
+    height: 450px;
+    background: white;
+    border: 1px solid #1d1d1d;
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.mini-app-box.hidden {
+    display: none;
+}
+
+.panel-header {
+    background: #4a2c2a;
+    color: white;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.panel-body {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.panel-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
 }
