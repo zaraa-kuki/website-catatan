@@ -7,50 +7,83 @@
     padding: 0;
 }
 
-body {
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Mencegah scrollbar seluruh halaman */
     font-family: sans-serif;
-    height: 100vh;
-    display: flex;
-    background-color: #f4f4f4;
 }
 
-/* Sidebar Kiri (List Catatan) */
+body {
+    display: flex; /* Sidebar di kiri, wrapper di kanan */
+}
+
+/* 1. SIDEBAR KIRI (FIXED) */
 .sidebar-left {
     width: 60px;
-    min-width: 60px; 
+    min-width: 60px;
     background: #fff;
     border-right: 1px solid #1d1d1d;
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 15px 0;
-    gap: 15px;
+    position: fixed; /* Nempel di kiri */
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 10;
 }
 
-/* Area Wrapper Tengah (Toolbar + Editor) */
+/* 2. WRAPPER KONTEN KANAN */
 .main-wrapper {
     flex: 1;
     display: flex;
     flex-direction: column;
     height: 100%;
+    margin-left: 60px; /* Kasih jarak biar gak ketutupan sidebar */
+    background-color: #f4f4f4;
 }
 
+/* A. HEADER / TOOLBAR (FIXED DI ATAS) */
 .toolbar {
     height: 50px;
+    min-height: 50px; /* Biar gak gepeng */
     background: #fff;
     border-bottom: 1px solid #1d1d1d;
     display: flex;
     align-items: center;
     padding: 0 15px;
-    gap: 50px;
+    gap: 30px;
+    position: sticky; /* Nempel di atas */
+    top: 0;
+    z-index: 5;
 }
 
+/* B. AREA ISI CATATAN (HANYA INI YANG BISA DI-SCROLL) */
 .editor-area {
-    flex: 1;
+    flex: 1; /* Mengisi sisa ruang */
     background: #fff;
     padding: 20px;
     outline: none;
-    overflow-y: auto;
+    overflow-y: auto; /* KUNCI UTAMA: Cuma ini yang scrollable */
+    -webkit-overflow-scrolling: touch; /* Biar scroll smooth di HP */
+}
+
+/* Hilangkan border bawaan browser dan background kotak di semua tombol */
+button, .dropdown-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+/* Kasih efek background tipis pas kursor diarahkan ke tombol (hover) */
+button:hover, .dropdown-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
 }
 
 /* Pembungkus relatif buat patokan posisi kotak */
@@ -154,7 +187,12 @@ body {
         justify-content: center;
         align-items: center;
         gap: 100px;
-        order: 3; /* Posisikan paling kanan */
+        order: 3;
+    }
+
+    /* TAMBAHKAN INI BIAR KONTEN GAK KETUTUPAN NAV KANAN */
+    .main-wrapper {
+        margin-right: 70px;
     }
 }
 

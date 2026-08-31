@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <!-- Sidebar Mini Kiri (List Catatan & Tombol Tambah) -->
+    <!-- 1. SIDEBAR KIRI (List Catatan & Tombol Tambah) -->
     <aside class="sidebar-left">
         <button title="Menu"><i class="fa-solid fa-bars"></i></button>
         <div class="note-list">
@@ -19,25 +19,23 @@
         <button class="add-btn">+</button>
     </aside>
 
-    <!-- Area Utama Dashboard -->
+    <!-- 2. KONTEN UTAMA (WRAPPER TENGAH) -->
     <div class="main-wrapper">
 
-        <!-- PANEL MINI APP / IFRAME MELAYANG DI DALAM CATATAN -->
+        <!-- PANEL MINI APP / IFRAME MELAYANG -->
         <div id="mini-app-panel" class="mini-app-box hidden">
             <div class="panel-header">
                 <span id="panel-title">Aplikasi</span>
                 <button class="close-btn" onclick="closeMiniApp()"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="panel-body">
-                <!-- Tempat muat web aplikasi -->
                 <iframe id="app-frame" src="" frameborder="0"></iframe>
             </div>
         </div>
 
-        <!-- Toolbar Formatting dengan Dropdown & Ikon -->
+        <!-- TOOLBAR FORMATTING ATAS -->
         <header class="toolbar">
-            
-            <!-- Dropdown Heading (H1, H2, dll) -->
+            <!-- Dropdown Heading -->
             <div class="dropdown-container dropdown-left">
                 <button class="dropdown-btn" data-target="h1-menu">
                     H1 <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i>
@@ -54,7 +52,7 @@
                 </div>
             </div>
 
-            <!-- Dropdown List / Menu Tambahan (Contoh fleksibel pakai struktur sama) -->
+            <!-- Dropdown List -->
             <div class="dropdown-container dropdown-left">
                 <button class="dropdown-btn" data-target="list-menu">
                     <i class="fa-solid fa-list"></i> <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i>
@@ -68,13 +66,13 @@
                 </div>
             </div>
             
-            <!-- Tombol Format Teks Biasa -->
+            <!-- Tombol Format Teks -->
             <button title="Bold"><b>B</b></button>
             <button title="Italic"><i>I</i></button>
             <button title="Underline"><u>U</u></button>
             <button title="Strikethrough"><s>S</s></button>
             
-            <!-- Tombol Dropdown Tabel menggunakan Ikon Font Awesome -->
+            <!-- Dropdown Tabel -->
             <div class="dropdown-container dropdown-right">
                 <button class="dropdown-btn" data-target="table-menu" title="Table">
                     <i class="fa-solid fa-table"></i> <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i>
@@ -86,17 +84,15 @@
                     </ul>
                 </div>
             </div>
-
         </header>
 
-        <!-- Tempat Editor Catatan -->
+        <!-- AREA TEMPAT TULIS CATATAN -->
         <main class="editor-area" contenteditable="true">
-            <!-- Isi catatan bakal ada di sini -->
+            <!-- Ketik catatan lu di sini... -->
         </main>
     </div>
 
-    <!-- Navigasi Utama (Kuas, Link, Home, Timer, Widget) -->
-    <!-- Di HP posisi di bawah, di Laptop bakal pindah ke kanan via CSS -->
+    <!-- 3. NAVIGASI UTAMA (Otomatis pindah: Bawah di HP, Kanan di Laptop) -->
     <nav class="main-nav">
         <button title="Theme"><i class="fa-solid fa-paintbrush"></i></button>
         <button title="Link"><i class="fa-solid fa-link"></i></button>
@@ -104,87 +100,27 @@
         <button title="Timer"><i class="fa-solid fa-clock"></i></button>
         
         <div class="dropdown-container dropdown-top dropdown-right">
-            <!-- Tombol ikon puzzle/plugin di pojok bawah kanan -->
             <button class="dropdown-btn" data-target="app-menu">
                 <i class="fa-solid fa-puzzle-piece"></i>
             </button>
             
-            <!-- Menu Grid Aplikasi -->
             <div id="app-menu" class="dropdown-box app-grid hidden">
                 <ul>
-                    <!-- Klik YouTube -->
                     <li onclick="openMiniApp('https://www.youtube.com/embed/jfKfPfyJRdk', 'YouTube')">
                         <i class="fa-brands fa-youtube" style="color: #ff0000;"></i>
                     </li>
-                    <!-- Klik Spotify / web lain -->
                     <li onclick="openMiniApp('https://open.spotify.com/', 'Spotify')">
                         <i class="fa-brands fa-spotify" style="color: #1ed760;"></i>
                     </li>
-                    <!-- Klik Discord (Catatan: Beberapa web melarang iframe, tapi kita arahkan ke versinya) -->
                     <li onclick="openMiniApp('https://discord.com/app', 'Discord')">
                         <i class="fa-brands fa-discord" style="color: #5865F2;"></i>
                     </li>
                 </ul>
             </div>
-            
         </div>
-
     </nav>
 
-    <!-- Script JavaScript Interaksi Dropdown -->
-    <script>
-        const dropdownButtons = document.querySelectorAll('.dropdown-btn');
-
-        dropdownButtons.forEach(button => {
-            button.addEventListener('click', function(event) {
-                event.stopPropagation();
-                
-                const targetId = this.getAttribute('data-target');
-                const targetMenu = document.getElementById(targetId);
-
-                // Tutup menu lain yang sedang terbuka
-                document.querySelectorAll('.dropdown-box').forEach(menu => {
-                    if (menu !== targetMenu) menu.classList.add('hidden');
-                });
-
-                // Buka/tutup menu yang diklik
-                targetMenu.classList.toggle('hidden');
-            });
-        });
-
-        // Klik di luar area dropdown untuk menutup semua menu
-        window.addEventListener('click', function() {
-            document.querySelectorAll('.dropdown-box').forEach(menu => {
-                menu.classList.add('hidden');
-            });
-        });
-    </script>
-
-    <!-- Script JavaScript Buat Mengatur Buka/Tutup Mini App -->
-    <script>
-        function openMiniApp(url, titleName) {
-            const panel = document.getElementById('mini-app-panel');
-            const frame = document.getElementById('app-frame');
-            const title = document.getElementById('panel-title');
-            
-            frame.src = url;
-            title.innerText = titleName;
-            panel.classList.remove('hidden');
-            
-            // Tutup menu grid-nya setelah diklik
-            document.getElementById('app-menu').classList.add('hidden');
-        }
-
-        function closeMiniApp() {
-            const panel = document.getElementById('mini-app-panel');
-            const frame = document.getElementById('app-frame');
-            
-            panel.classList.add('hidden');
-            frame.src = ""; // Stop video/audio pas ditutup
-        }
-    </script>
-
+    <!-- Panggil 1 file JavaScript eksternal saja -->
     <script src="script.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
 </body>
 </html>
