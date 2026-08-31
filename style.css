@@ -184,6 +184,8 @@ body {
 
     .main-wrapper {
         padding-bottom: 60px; 
+        width: 100% !important; /* Tambahan biar ngikutin layar HP */
+        flex: 1;                 /* Tambahan biar cair */
     }
 
     /* Toolbar khusus HP: Gap dirapetin, bisa digeser horizontal */
@@ -199,18 +201,18 @@ body {
         padding: 4px 8px;
     }
 
-    /* Ukuran panel mini app / iframe di HP biar pas */
-    .mini-app-box {
-        width: 90vw !important;
-        height: 60vh !important;
-        right: 5vw !important;
-        bottom: 70px !important;
+    /* Area Editor */
+    .editor-area {
+        width: 100% !important;
+        height: 100% !important;
+        flex: 1 !important;
+        overflow-y: auto !important;
     }
 }
 
 /* ==========================================
    4. TAMPILAN MINI APP / IFRAME DI DALAM CATATAN
-   ================================---------- */
+   ========================================== */
 /* Style Panel Mini App / Iframe di Dalam Catatan */
 .mini-app-box {
     position: absolute;
