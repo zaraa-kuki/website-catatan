@@ -54,21 +54,13 @@ body {
     min-height: 50px;
     background: #fff;
     border-bottom: 1px solid #1d1d1d;
+    display: flex;
+    align-items: center;    /* KUNCI UTAMA: Biar tombolnya gak gantung, turun ke tengah vertikal */
+    padding: 0 15px;         /* Kasih jarak dikit dari pinggir kiri */
+    gap: 20px;               /* Atur jarak antar tombol biar gak terlalu dempet */
     position: sticky;
     top: 0;
-    z-index: 50;
-    width: 100%;
-    display: block;
-    overflow: visible !important;
-}
-
-/* Jalur dalam toolbar */
-.toolbar-track {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    padding: 0 15px;
-    gap: 30px;
+    z-index: 1000;
     width: 100%;
 }
 
@@ -102,7 +94,6 @@ button:hover, .dropdown-btn:hover {
     display: inline-block;
 }
 
-/* Style Kotak Dropdown (Z-index tinggi banget biar gak ada yang nutupin) */
 .dropdown-box {
     position: absolute;
     top: 100%;
@@ -114,6 +105,7 @@ button:hover, .dropdown-btn:hover {
     padding: 5px 0;
 }
 
+/* Pengaturan Rata Kiri & Kanan (Aman dipakai di Laptop) */
 .dropdown-container.dropdown-left .dropdown-box {
     left: 0;
     right: auto;
@@ -226,23 +218,16 @@ button:hover, .dropdown-btn:hover {
         overflow: visible; /* Biar dropdown gak terpotong di HP */
     }
 
-    /* Toolbar HP: Bisa digeser horizontal */
-    .toolbar-track {
-        overflow-x: auto;
-        overflow-y: visible; 
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-        gap: 15px;
-        padding: 0 10px;
-        width: max-content;
+    .dropdown-container {
+        position: relative; /* Kunci biar dropdown-box nempel pas di bawah tombolnya */
     }
-
-    .toolbar-track::-webkit-scrollbar {
-        display: none;
-    }
-    .toolbar-track {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
+    
+    .dropdown-box {
+        position: absolute !important;
+        left: 0 !important;
+        right: auto !important;
+        top: 100% !important;
+        transform: none !important;
     }
 
     .toolbar button, .dropdown-btn {
