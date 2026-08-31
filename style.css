@@ -45,19 +45,20 @@ body {
     background-color: #f4f4f4;
 }
 
-/* A. HEADER / TOOLBAR (FIXED DI ATAS) */
+/* A. HEADER / TOOLBAR UTAMA (Laptop & Default) */
 .toolbar {
     height: 50px;
-    min-height: 50px; /* Biar gak gepeng */
+    min-height: 50px;
     background: #fff;
     border-bottom: 1px solid #1d1d1d;
     display: flex;
     align-items: center;
     padding: 0 15px;
     gap: 30px;
-    position: sticky; /* Nempel di atas */
+    position: sticky;
     top: 0;
     z-index: 5;
+    width: 100%; /* Jamin garis bawahnya full mentok ke kanan */
 }
 
 /* B. AREA ISI CATATAN (HANYA INI YANG BISA DI-SCROLL) */
@@ -201,10 +202,9 @@ button:hover, .dropdown-btn:hover {
 @media screen and (max-width: 768px) {
     body {
         flex-direction: row; 
-        overflow: hidden; /* Kunci total agar body gak bisa digeser */
+        overflow: hidden;
     }
 
-    /* Navigasi Utama dipaksa turun ke bawah jadi Bottom Bar */
     .main-nav {
         position: fixed;
         bottom: 0;
@@ -221,21 +221,31 @@ button:hover, .dropdown-btn:hover {
     }
 
     .main-wrapper {
-        margin-left: 60px; /* Tetap kasih jarak buat sidebar kiri */
+        margin-left: 60px;
         margin-right: 0;
         padding-bottom: 60px; 
-        width: calc(100% - 60px); /* Pasin sisa layar selain sidebar */
+        width: calc(100% - 60px);
         height: 100%;
         overflow: hidden;
     }
 
-    /* Toolbar HP: Rapikan gapped-nya dan matikan scroll kanan-kiri */
+    /* KHUSUS HP: Toolbar diubah jadi bisa digeser & dropdown bebas melayang */
     .toolbar {
-        gap: 10px;
-        overflow-x: hidden; /* Mencegah toolbar bisa digeser ke samping */
-        white-space: nowrap;
+        gap: 15px;
         padding: 0 10px;
-        width: 100%;
+        overflow-x: auto;
+        overflow-y: visible; 
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Sembunyikan scrollbar khusus di HP */
+    .toolbar::-webkit-scrollbar {
+        display: none;
+    }
+    .toolbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
     }
 
     .toolbar button, .dropdown-btn {
@@ -243,7 +253,6 @@ button:hover, .dropdown-btn:hover {
         padding: 4px 6px;
     }
 
-    /* Area Editor tetap jadi satu-satunya bagian yang bisa di-scroll ke bawah */
     .editor-area {
         width: 100%;
         height: 100%;
