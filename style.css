@@ -1,4 +1,6 @@
-/* --- RESET DASAR --- */
+/* ==========================================
+   1. RESET DASAR & STYLE UTAMA
+   ========================================== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -15,7 +17,7 @@ body {
 /* Sidebar Kiri (List Catatan) */
 .sidebar-left {
     width: 60px;
-    min-width: 60px; /* <--- KUNCI UTAMA: Biar gak bisa gepeng/menciut */
+    min-width: 60px; 
     background: #fff;
     border-right: 1px solid #1d1d1d;
     display: flex;
@@ -134,40 +136,9 @@ body {
     display: none;
 }
 
-
 /* ==========================================
-   1. TAMPILAN HP (MOBILE PORTRAIT)
-   ================================---------- */
-@media screen and (max-width: 768px) {
-    body {
-        flex-direction: row; /* Sidebar kiri tetap di tempat */
-    }
-
-    /* Navigasi Utama dipaksa turun ke bawah jadi Bottom Bar */
-    .main-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 60px;
-        background: #ffffff;
-        border-top: 1px solid #1d1d1d;
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        z-index: 100;
-    }
-
-    /* Kasih jarak bawah di editor biar teks gak tertutup nav bar */
-    .main-wrapper {
-        padding-bottom: 60px; 
-    }
-}
-
-
-/* ==========================================
-   2. TAMPILAN LAPTOP / DESKTOP
-   ================================---------- */
+   2. TAMPILAN LAPTOP / DESKTOP (>= 769px)
+   ========================================== */
 @media screen and (min-width: 769px) {
     body {
         flex-direction: row;
@@ -188,7 +159,57 @@ body {
 }
 
 /* ==========================================
-   TAMPILAN MINI APP / IFRAME DI DALAM CATATAN
+   3. TAMPILAN HP / MOBILE PORTRAIT (<= 768px)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    body {
+        flex-direction: row; 
+    }
+
+    /* Navigasi Utama dipaksa turun ke bawah jadi Bottom Bar */
+    .main-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background: #ffffff;
+        border-top: 1px solid #1d1d1d;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 100;
+        order: unset; /* Lepas sistem order laptop */
+    }
+
+    .main-wrapper {
+        padding-bottom: 60px; 
+    }
+
+    /* Toolbar khusus HP: Gap dirapetin, bisa digeser horizontal */
+    .toolbar {
+        gap: 15px;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 8px 10px;
+    }
+
+    .toolbar button, .dropdown-btn {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+
+    /* Ukuran panel mini app / iframe di HP biar pas */
+    .mini-app-box {
+        width: 90vw !important;
+        height: 60vh !important;
+        right: 5vw !important;
+        bottom: 70px !important;
+    }
+}
+
+/* ==========================================
+   4. TAMPILAN MINI APP / IFRAME DI DALAM CATATAN
    ================================---------- */
 /* Style Panel Mini App / Iframe di Dalam Catatan */
 .mini-app-box {
