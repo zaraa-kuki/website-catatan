@@ -10,12 +10,13 @@
 html, body {
     height: 100%;
     width: 100%;
-    overflow: hidden; /* Mencegah scrollbar seluruh halaman */
     font-family: sans-serif;
 }
 
+/* Biar body gak ngunci scroll secara global yang bikin dropdown kepotong */
 body {
-    display: flex; /* Sidebar di kiri, wrapper di kanan */
+    display: flex; 
+    overflow: hidden; 
 }
 
 /* 1. SIDEBAR KIRI (FIXED) */
@@ -28,7 +29,7 @@ body {
     flex-direction: column;
     align-items: center;
     padding: 15px 0;
-    position: fixed; /* Nempel di kiri */
+    position: fixed;
     top: 0;
     left: 0;
     height: 100%;
@@ -41,8 +42,10 @@ body {
     display: flex;
     flex-direction: column;
     height: 100%;
-    margin-left: 60px; /* Kasih jarak biar gak ketutupan sidebar */
+    margin-left: 60px;
     background-color: #f4f4f4;
+    position: relative; /* Kunci penting biar anak absolute patuh ke sini kalau butuh */
+    overflow: visible;
 }
 
 /* A. HEADER / TOOLBAR UTAMA (Laptop & Default) */
@@ -51,26 +54,34 @@ body {
     min-height: 50px;
     background: #fff;
     border-bottom: 1px solid #1d1d1d;
-    display: flex;
-    align-items: center;
-    padding: 0 15px;
-    gap: 30px;
     position: sticky;
     top: 0;
-    z-index: 5;
-    width: 100%; /* Jamin garis bawahnya full mentok ke kanan */
+    z-index: 50;
+    width: 100%;
+    display: block;
+    overflow: visible !important;
 }
 
-/* B. AREA ISI CATATAN (HANYA INI YANG BISA DI-SCROLL) */
+/* Jalur dalam toolbar */
+.toolbar-track {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 15px;
+    gap: 30px;
+    width: 100%;
+}
+
+/* B. AREA ISI CATATAN */
 .editor-area {
-    flex: 1; /* Mengisi sisa ruang */
+    flex: 1;
     background: #fff;
     padding: 20px;
     outline: none;
-    overflow-y: auto; /* KUNCI UTAMA: Cuma ini yang scrollable */
+    overflow-y: auto;
 }
 
-/* Hilangkan border bawaan browser dan background kotak di semua tombol */
+/* Tombol dasar */
 button, .dropdown-btn {
     background: transparent;
     border: none;
@@ -81,7 +92,6 @@ button, .dropdown-btn {
     transition: background 0.2s ease;
 }
 
-/* Kasih efek background tipis pas kursor diarahkan ke tombol (hover) */
 button:hover, .dropdown-btn:hover {
     background-color: rgba(0, 0, 0, 0.05);
 }
@@ -92,35 +102,32 @@ button:hover, .dropdown-btn:hover {
     display: inline-block;
 }
 
-/* Style Kotak Dropdown */
+/* Style Kotak Dropdown (Z-index tinggi banget biar gak ada yang nutupin) */
 .dropdown-box {
     position: absolute;
-    top: 100%; /* Posisi pas di bawah tombol */
-    background: #e0e0e0; /* Warna abu-abu ala desain Figma lu */
+    top: 100%;
+    background: #e0e0e0;
     border: 1px solid #1d1d1d;
-    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.2);
     width: 130px;
-    z-index: 99;
+    z-index: 9999 !important; 
     padding: 5px 0;
 }
 
-/* 1. KELAS KHUSUS RATA KIRI (Buat dropdown biasa/di tengah-kiri) */
 .dropdown-container.dropdown-left .dropdown-box {
     left: 0;
     right: auto;
 }
 
-/* 2. KELAS KHUSUS RATA KANAN (Buat dropdown di pojok kanan kayak Tabel) */
 .dropdown-container.dropdown-right .dropdown-box {
     left: auto;
     right: 0;
 }
 
-/* Posisi khusus biar kotaknya muncul ke ATAS */
 .dropdown-container.dropdown-top .dropdown-box {
-    top: auto;      /* Matikan patokan ke bawah */
-    bottom: 100%;   /* Kunci bagian bawah kotak tepat di atas tombol */
-    margin-bottom: 5px; /* Jarak dikit biar gak terlalu nempel */
+    top: auto;      
+    bottom: 100%;   
+    margin-bottom: 5px; 
 }
 
 .dropdown-box ul {
@@ -134,19 +141,18 @@ button:hover, .dropdown-btn:hover {
 }
 
 .dropdown-box ul li:hover {
-    background: #d0d0d0; /* Efek nyala pas kursor diarahkan */
+    background: #d0d0d0;
 }
 
-/* Style khusus buat dropdown menu aplikasi berbentuk grid */
 .dropdown-box.app-grid {
-    width: 160px; /* Lebar kotaknya bisa disesuaikan */
+    width: 160px;
     padding: 10px;
 }
 
 .dropdown-box.app-grid ul {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* Bikin 3 kolom ke samping */
-    gap: 8px; /* Jarak antar logo aplikasi */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -155,7 +161,7 @@ button:hover, .dropdown-btn:hover {
 .dropdown-box.app-grid ul li {
     padding: 10px 0;
     text-align: center;
-    font-size: 18px; /* Ukuran ikonnya */
+    font-size: 18px;
     border-radius: 6px;
     cursor: pointer;
 }
@@ -164,7 +170,6 @@ button:hover, .dropdown-btn:hover {
     background: #d0d0d0;
 }
 
-/* Kelas saklar buat nyembunyiin kotak */
 .hidden {
     display: none;
 }
@@ -173,11 +178,6 @@ button:hover, .dropdown-btn:hover {
    2. TAMPILAN LAPTOP / DESKTOP (>= 769px)
    ========================================== */
 @media screen and (min-width: 769px) {
-    body {
-        flex-direction: row;
-    }
-
-    /* Navigasi Utama dipindah ke Sisi Kanan (Sesuai Figma Laptop lu) */
     .main-nav {
         width: 70px;
         background: #fff;
@@ -188,9 +188,12 @@ button:hover, .dropdown-btn:hover {
         align-items: center;
         gap: 100px;
         order: 3;
+        height: 100%;
+        position: fixed;
+        right: 0;
+        top: 0;
     }
 
-    /* TAMBAHKAN INI BIAR KONTEN GAK KETUTUPAN NAV KANAN */
     .main-wrapper {
         margin-right: 70px;
     }
@@ -200,11 +203,6 @@ button:hover, .dropdown-btn:hover {
    3. TAMPILAN HP / MOBILE PORTRAIT (<= 768px)
    ========================================== */
 @media screen and (max-width: 768px) {
-    body {
-        flex-direction: row; 
-        overflow: hidden;
-    }
-
     .main-nav {
         position: fixed;
         bottom: 0;
@@ -217,7 +215,6 @@ button:hover, .dropdown-btn:hover {
         justify-content: space-around;
         align-items: center;
         z-index: 100;
-        order: unset;
     }
 
     .main-wrapper {
@@ -226,24 +223,24 @@ button:hover, .dropdown-btn:hover {
         padding-bottom: 60px; 
         width: calc(100% - 60px);
         height: 100%;
-        overflow: hidden;
+        overflow: visible; /* Biar dropdown gak terpotong di HP */
     }
 
-    /* KHUSUS HP: Toolbar diubah jadi bisa digeser & dropdown bebas melayang */
-    .toolbar {
-        gap: 15px;
-        padding: 0 10px;
+    /* Toolbar HP: Bisa digeser horizontal */
+    .toolbar-track {
         overflow-x: auto;
         overflow-y: visible; 
         white-space: nowrap;
         -webkit-overflow-scrolling: touch;
+        gap: 15px;
+        padding: 0 10px;
+        width: max-content;
     }
 
-    /* Sembunyikan scrollbar khusus di HP */
-    .toolbar::-webkit-scrollbar {
+    .toolbar-track::-webkit-scrollbar {
         display: none;
     }
-    .toolbar {
+    .toolbar-track {
         -ms-overflow-style: none;
         scrollbar-width: none;
     }
@@ -262,9 +259,8 @@ button:hover, .dropdown-btn:hover {
 }
 
 /* ==========================================
-   4. TAMPILAN MINI APP / IFRAME DI DALAM CATATAN
+   4. TAMPILAN MINI APP / IFRAME
    ========================================== */
-/* Style Panel Mini App / Iframe di Dalam Catatan */
 .mini-app-box {
     position: absolute;
     bottom: 60px;
