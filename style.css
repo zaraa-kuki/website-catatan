@@ -67,7 +67,6 @@ body {
     padding: 20px;
     outline: none;
     overflow-y: auto; /* KUNCI UTAMA: Cuma ini yang scrollable */
-    -webkit-overflow-scrolling: touch; /* Biar scroll smooth di HP */
 }
 
 /* Hilangkan border bawaan browser dan background kotak di semua tombol */
@@ -202,6 +201,7 @@ button:hover, .dropdown-btn:hover {
 @media screen and (max-width: 768px) {
     body {
         flex-direction: row; 
+        overflow: hidden; /* Kunci total agar body gak bisa digeser */
     }
 
     /* Navigasi Utama dipaksa turun ke bawah jadi Bottom Bar */
@@ -217,34 +217,38 @@ button:hover, .dropdown-btn:hover {
         justify-content: space-around;
         align-items: center;
         z-index: 100;
-        order: unset; /* Lepas sistem order laptop */
+        order: unset;
     }
 
     .main-wrapper {
+        margin-left: 60px; /* Tetap kasih jarak buat sidebar kiri */
+        margin-right: 0;
         padding-bottom: 60px; 
-        width: 100% !important; /* Tambahan biar ngikutin layar HP */
-        flex: 1;                 /* Tambahan biar cair */
+        width: calc(100% - 60px); /* Pasin sisa layar selain sidebar */
+        height: 100%;
+        overflow: hidden;
     }
 
-    /* Toolbar khusus HP: Gap dirapetin, bisa digeser horizontal */
+    /* Toolbar HP: Rapikan gapped-nya dan matikan scroll kanan-kiri */
     .toolbar {
-        gap: 15px;
-        overflow-x: auto;
+        gap: 10px;
+        overflow-x: hidden; /* Mencegah toolbar bisa digeser ke samping */
         white-space: nowrap;
-        padding: 8px 10px;
+        padding: 0 10px;
+        width: 100%;
     }
 
     .toolbar button, .dropdown-btn {
-        font-size: 14px;
-        padding: 4px 8px;
+        font-size: 13px;
+        padding: 4px 6px;
     }
 
-    /* Area Editor */
+    /* Area Editor tetap jadi satu-satunya bagian yang bisa di-scroll ke bawah */
     .editor-area {
-        width: 100% !important;
-        height: 100% !important;
-        flex: 1 !important;
-        overflow-y: auto !important;
+        width: 100%;
+        height: 100%;
+        flex: 1;
+        overflow-y: auto; 
     }
 }
 
